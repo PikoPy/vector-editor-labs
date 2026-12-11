@@ -18,7 +18,7 @@ public final class Drawing implements Iterable<Shape> {
         this(size.width, size.height, List.of());
     }
 
-    private Drawing(int width, int height, List<Shape> shapes) {
+    Drawing(int width, int height, List<Shape> shapes) {
         if (width <= 0 || height <= 0) throw new IllegalArgumentException("Invalid canvas size");
         this.width = width;
         this.height = height;

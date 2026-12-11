@@ -41,6 +41,7 @@ public abstract class Shape {
 
     public abstract java.awt.Shape outline();
     public abstract boolean filled();
+    Shape withFill(boolean value) { return this; }
     abstract String typeName();
     abstract Shape translatedCopy(int dx, int dy, Color color);
 

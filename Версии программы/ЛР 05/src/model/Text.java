@@ -24,6 +24,7 @@ public final class Text extends Shape {
         this.font = font;
     }
 
+    String content() { return text; }
     public int fontSize() { return font.getSize(); }
     @Override public boolean filled() { return true; }
     @Override String typeName() { return "текст"; }

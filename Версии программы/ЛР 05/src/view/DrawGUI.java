@@ -88,6 +88,7 @@ public class DrawGUI extends JFrame implements controller.DrawingListener {
 
                 MenuListener mainMenuListener = new MenuListener(controller);
                 mainMenu = new MainMenu(mainMenuListener);
+                new FileActions(mainMenu.getMenu(0), controller);
                 this.setJMenuBar(mainMenu);
 
                 drawingChanged();

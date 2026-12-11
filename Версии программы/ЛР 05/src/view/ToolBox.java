@@ -126,6 +126,7 @@ public class ToolBox extends JToolBar implements ActionListener, ChangeListener 
 
         if (source.equals(fillBox)) {
             fill = fillBox.isSelected();
+            if (tool == Tool.SELECT) c.fillSelection(fill);
         } else if (source.equals(colorbutton)) {
             new ColorDialog(this);
         }

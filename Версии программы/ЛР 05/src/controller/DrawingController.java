@@ -42,7 +42,7 @@ public final class DrawingController {
     public model.DrawingQuery query() { return readOnly; }
     public void addListener(DrawingListener listener) { listeners.add(listener); }
 
-    private void notifyChanged() {
+    void notifyChanged() {
         for (DrawingListener listener : List.copyOf(listeners)) listener.drawingChanged();
     }
 
@@ -77,6 +77,8 @@ public final class DrawingController {
         document.delete(selection);
     }
 
+    public void fillSelection(boolean value) { document.fill(selection, value); }
+
     public void colorSelectedShapes(Color color) {
         document.recolor(selection, color);
     }
@@ -96,6 +98,10 @@ public final class DrawingController {
     public String getUndoDescription() { return document.undoDescription(); }
     public String getRedoDescription() { return document.redoDescription(); }
 
+    void opened(Drawing drawing) {
+        observe(new Document(drawing));
+        clearSelection();
+    }
     public void newDrawing(Dimension size) {
         observe(new Document(size));
         clearSelection();

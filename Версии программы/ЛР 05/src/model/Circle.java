@@ -15,6 +15,7 @@ public final class Circle extends Shape {
         this.filled = filled;
     }
 
+    @Override Shape withFill(boolean value) { return value == filled ? this : new Circle(id(), x1(), y1(), x2(), y2(), value, getColor()); }
     @Override public boolean filled() { return filled; }
     @Override String typeName() { return "эллипс"; }
 

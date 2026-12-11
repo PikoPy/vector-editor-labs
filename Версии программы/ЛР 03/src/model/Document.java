@@ -17,10 +17,10 @@ public final class Document implements DrawingQuery {
     }
 
     public Drawing snapshot() { return history.snapshot(); }
-    public boolean add(Shape shape) { return history.execute("добавление", s -> s.add(Objects.requireNonNull(shape))); }
-    public boolean delete(Set<Long> ids) { return history.execute("удаление", s -> s.remove(ids)); }
-    public boolean move(Set<Long> ids, int dx, int dy) { return history.execute("перемещение", s -> s.transform(ids, p -> p.moved(dx,dy))); }
-    public boolean recolor(Set<Long> ids, Color color) { return history.execute("цвет", s -> s.transform(ids, p -> p.recolored(color))); }
+    public boolean add(Shape shape) { return history.execute(new AddCommand(Objects.requireNonNull(shape))); }
+    public boolean delete(Set<Long> ids) { return history.execute(new DeleteCommand(ids)); }
+    public boolean move(Set<Long> ids, int dx, int dy) { return history.execute(new MoveCommand(ids, dx, dy)); }
+    public boolean recolor(Set<Long> ids, Color color) { return history.execute(new ColorCommand(ids, color)); }
     public boolean undo() { return history.undo(); }
     public boolean redo() { return history.redo(); }
     public String undoDescription() { return history.undoDescription(); }

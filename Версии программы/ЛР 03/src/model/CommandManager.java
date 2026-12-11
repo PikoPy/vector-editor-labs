@@ -18,10 +18,10 @@ final class CommandManager {
 
     Drawing snapshot() { return current; }
 
-    boolean execute(String description, java.util.function.UnaryOperator<Drawing> change) {
-        Drawing next = change.apply(current);
+    boolean execute(DrawCommand command) {
+        Drawing next = command.apply(current);
         if (next == current) return false;
-        past.push(new Revision(current, next, description));
+        past.push(new Revision(current, next, command.description()));
         Drawing before=current;
         current = next;
         future.clear();

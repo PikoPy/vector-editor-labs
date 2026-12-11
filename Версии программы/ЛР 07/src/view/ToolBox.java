@@ -97,7 +97,7 @@ public class ToolBox extends JToolBar implements ActionListener, ChangeListener 
         add(new JLabel("Tools"));
         add(Box.createRigidArea(new Dimension(10, 10)));
         buttons = new ButtonGroup();
-        for (Tool choice : catalog) addToolButton(choice);
+        PathExtension.install(this, catalog);
         add(Box.createRigidArea(new Dimension(10, 10)));
 
         add(new JLabel("Color"));
@@ -133,18 +133,18 @@ public class ToolBox extends JToolBar implements ActionListener, ChangeListener 
     }
 
     void addToolButton(Tool choice) {
-            var button = choice.button();
-            button.setSelected(choice == tool);
-            button.addActionListener(event -> {
-                if (choice != Tool.SELECT) c.clearSelection();
-                setTool(choice);
-            });
-            buttons.add(button);
-            add(button);
+        var button = choice.button();
+        button.setSelected(choice == tool);
+        button.addActionListener(event -> {
+            if (choice != Tool.SELECT) c.clearSelection();
+            setTool(choice);
+        });
+        buttons.add(button);
+        add(button);
     }
 
     private Runnable toolChanged = () -> {};
-    void onToolChanged(Runnable listener) { toolChanged = listener; }
+    void onToolChanged(Runnable listener) { toolChanged=listener; }
     private void setTool(Tool value) { tool = value; fillBox.setVisible(value != Tool.TEXT); toolChanged.run(); }
 
     Tool tool() { return tool; }

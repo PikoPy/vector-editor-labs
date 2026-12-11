@@ -50,9 +50,25 @@ public class Tool {
             };
         }
     };
+    static final Tool POLYGON = new Tool("Многоугольник", null, model.PathShape.class, null) {
+        Gesture gesture(DrawingController editor, ToolBox tools, DrawingPanel panel) {
+            return new PathInput(panel, editor, tools, true);
+        }
+        boolean matches(Shape shape) {
+            return shape instanceof model.PathShape p && p.closed();
+        }
+    };
+    static final Tool POLYLINE = new Tool("Ломаная", null, model.PathShape.class, null) {
+        Gesture gesture(DrawingController editor, ToolBox tools, DrawingPanel panel) {
+            return new PathInput(panel, editor, tools, false);
+        }
+        boolean matches(Shape shape) {
+            return shape instanceof model.PathShape p && !p.closed();
+        }
+    };
 
     public static java.util.List<Tool> values() {
-        return java.util.List.of(SELECT, LINE, RECTANGLE, CIRCLE, TEXT);
+        return java.util.List.of(SELECT, LINE, RECTANGLE, CIRCLE, TEXT, POLYGON, POLYLINE);
     }
 
     private final String label;

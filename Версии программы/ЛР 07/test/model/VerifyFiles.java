@@ -18,6 +18,8 @@ public final class VerifyFiles {
         c.addShape(new Rectangle(4,5,11,19,true,Color.RED));
         c.addShape(new Circle(5,6,16,19,false,Color.GREEN));
         c.addShape(new Text(25,40,18,"Привет",Color.BLACK));
+        c.addShape(new PathShape(new VertexPath(java.util.List.of(new VertexPath.Vertex(5,5),
+                new VertexPath.Vertex(9,12),new VertexPath.Vertex(17,2)),true),true,Color.BLUE));
         files.save(path);
         byte[] expected=Files.readAllBytes(path);
         Drawing before=c.getDrawing();

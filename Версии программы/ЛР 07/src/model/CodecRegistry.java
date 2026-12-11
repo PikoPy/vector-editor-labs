@@ -15,6 +15,7 @@ final class CodecRegistry {
         register("Rectangle", Rectangle.class, new RectangleCodec());
         register("Circle", Circle.class, new CircleCodec());
         register("Text", Text.class, new TextCodec());
+        register("PathShape", PathShape.class, new PathShapeCodec());
     }
     private <T extends Shape> void register(String tag, Class<T> type, ShapeCodec<T> codec) {
         var entry = new Entry<>(tag,type,codec);

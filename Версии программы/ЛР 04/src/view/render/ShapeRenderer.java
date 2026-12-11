@@ -6,13 +6,15 @@ import java.awt.Graphics2D;
 
 import model.Shape;
 
-public final class ShapeRenderer {
+public final class ShapeRenderer implements RenderSurface {
+    private final java.util.List<view.Tool> catalog;
+    public ShapeRenderer() { this(view.Tool.values()); }
+    public ShapeRenderer(java.util.List<view.Tool> catalog) { this.catalog = java.util.List.copyOf(catalog); }
+
     public void render(Graphics2D graphics, Shape shape, boolean selected) {
         java.awt.Shape outline = shape.outline();
-        graphics.setColor(shape.getColor());
         graphics.setStroke(new BasicStroke(2.0f));
-        if (shape.filled()) graphics.fill(outline);
-        else graphics.draw(outline);
+        view.Tool.forShape(shape, catalog).paint(graphics, shape);
         if (selected) {
             graphics.setColor(Color.MAGENTA);
             graphics.setStroke(new BasicStroke(1.0f));

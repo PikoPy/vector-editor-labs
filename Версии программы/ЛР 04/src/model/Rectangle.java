@@ -22,7 +22,7 @@ public final class Rectangle extends Shape {
         return box();
     }
 
-    @Override Shape copy(int x1, int y1, int x2, int y2, Color color) {
-        return new Rectangle(id(), x1, y1, x2, y2, filled, color);
+    @Override Shape translatedCopy(int dx, int dy, Color color) {
+        return new Rectangle(id(), Math.addExact(x1(), dx), Math.addExact(y1(), dy), Math.addExact(x2(), dx), Math.addExact(y2(), dy), filled, color);
     }
 }

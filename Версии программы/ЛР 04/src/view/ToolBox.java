@@ -24,7 +24,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import controller.DrawingController;
-import model.Tool;
+
 
 public class ToolBox extends JToolBar implements ActionListener, ChangeListener {
 
@@ -63,11 +63,6 @@ public class ToolBox extends JToolBar implements ActionListener, ChangeListener 
 
     private final DrawingController c;
     private final ButtonGroup buttons;
-    private final JToggleButton select;
-    private final JToggleButton line;
-    private final JToggleButton rectangle;
-    private final JToggleButton circle;
-    private final JToggleButton text;
     private final JButton colorbutton;
     private final JSpinner fontSpinner;
     private final JCheckBox fillBox;
@@ -76,21 +71,12 @@ public class ToolBox extends JToolBar implements ActionListener, ChangeListener 
     private Tool tool = Tool.LINE;
     private boolean fill = false;
 
-    public ToolBox(DrawingController c) {
+    public ToolBox(DrawingController c) { this(c, Tool.values()); }
+
+    ToolBox(DrawingController c, java.util.List<Tool> catalog) {
         super("Tools", VERTICAL);
         this.c = c;
         color = Color.BLACK;
-
-        select = new JToggleButton(new ImageIcon("img/cursor.png"));
-        select.setToolTipText("Select and move shapes");
-        line = new JToggleButton(new ImageIcon("img/line.png"));
-        line.setToolTipText("Draw lines");
-        rectangle = new JToggleButton(new ImageIcon("img/rectangle.png"));
-        rectangle.setToolTipText("Draw squares and rectangles");
-        circle = new JToggleButton(new ImageIcon("img/circle.png"));
-        circle.setToolTipText("Draw circles and ellipses");
-        text = new JToggleButton(new ImageIcon("img/text.png"));
-        text.setToolTipText("Create text");
 
         colorbutton = new JButton("");
         colorbutton.setPreferredSize(new Dimension(44, 44));
@@ -105,21 +91,13 @@ public class ToolBox extends JToolBar implements ActionListener, ChangeListener 
         fontSpinner.setMinimumSize(new Dimension(0, 20));
         fontSpinner.addChangeListener(this);
 
-        select.addActionListener(this);
-        line.addActionListener(this);
-        rectangle.addActionListener(this);
-        circle.addActionListener(this);
-        text.addActionListener(this);
         colorbutton.addActionListener(this);
 
         add(Box.createRigidArea(new Dimension(10, 10)));
         add(new JLabel("Tools"));
         add(Box.createRigidArea(new Dimension(10, 10)));
-        add(select);
-        add(line);
-        add(rectangle);
-        add(circle);
-        add(text);
+        buttons = new ButtonGroup();
+        for (Tool choice : catalog) addToolButton(choice);
         add(Box.createRigidArea(new Dimension(10, 10)));
 
         add(new JLabel("Color"));
@@ -140,39 +118,33 @@ public class ToolBox extends JToolBar implements ActionListener, ChangeListener 
         jp.add(fontSpinner, BorderLayout.NORTH);
         add(jp);
 
-        buttons = new ButtonGroup();
-        buttons.add(select);
-        buttons.add(line);
-        buttons.add(circle);
-        buttons.add(rectangle);
-        buttons.add(text);
+
     }
 
     public void actionPerformed(ActionEvent e) {
         Object source = e.getSource();
 
-        if (source.equals(select)) {
-            setTool(Tool.SELECT);
-        } else if (source.equals(line)) {
-            c.clearSelection();
-            setTool(Tool.LINE);
-        } else if (source.equals(rectangle)) {
-            c.clearSelection();
-            setTool(Tool.RECTANGLE);
-        } else if (source.equals(circle)) {
-            c.clearSelection();
-            setTool(Tool.CIRCLE);
-        } else if (source.equals(text)) {
-            c.clearSelection();
-            setTool(Tool.TEXT);
-        } else if (source.equals(fillBox)) {
+        if (source.equals(fillBox)) {
             fill = fillBox.isSelected();
         } else if (source.equals(colorbutton)) {
             new ColorDialog(this);
         }
     }
 
-    private void setTool(Tool value) { tool = value; fillBox.setVisible(value != Tool.TEXT); }
+    void addToolButton(Tool choice) {
+            var button = choice.button();
+            button.setSelected(choice == tool);
+            button.addActionListener(event -> {
+                if (choice != Tool.SELECT) c.clearSelection();
+                setTool(choice);
+            });
+            buttons.add(button);
+            add(button);
+    }
+
+    private Runnable toolChanged = () -> {};
+    void onToolChanged(Runnable listener) { toolChanged = listener; }
+    private void setTool(Tool value) { tool = value; fillBox.setVisible(value != Tool.TEXT); toolChanged.run(); }
 
     Tool tool() { return tool; }
 

@@ -22,9 +22,9 @@ public class DrawGUI extends JFrame implements controller.DrawingListener {
 
                 private final DrawingPanel panel;
 
-                private DrawingContainer() {
+                private DrawingContainer(java.util.List<Tool> catalog) {
                         super(new GridBagLayout());
-                        panel = new DrawingPanel();
+                        panel = new DrawingPanel(new view.render.ShapeRenderer(catalog));
                         this.add(panel);
                 }
 
@@ -66,17 +66,19 @@ public class DrawGUI extends JFrame implements controller.DrawingListener {
 
             public static void main(String[] args) { javax.swing.SwingUtilities.invokeLater(DrawGUI::new); }
 
-    public DrawGUI() {
+    public DrawGUI() { this(Tool.values()); }
+
+    DrawGUI(java.util.List<Tool> catalog) {
                 this.setTitle("Draw 0.2");
                 setIconImage(Toolkit.getDefaultToolkit().getImage("img/logo.png"));
                 setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-                drawingContainer = new DrawingContainer();
+                drawingContainer = new DrawingContainer(catalog);
                 scrollpane = new JScrollPane(drawingContainer);
 
                 controller = new DrawingController();
                 controller.addListener(this);
-                tools = new ToolBox(controller);
+                tools = new ToolBox(controller, catalog);
                 mouse = new MouseListener(controller, tools, drawingContainer.getPanel());
                 drawingContainer.getPanel().addMouseListener(mouse);
                 drawingContainer.getPanel().addMouseMotionListener(mouse);
@@ -99,13 +101,17 @@ public class DrawGUI extends JFrame implements controller.DrawingListener {
                 mouse.discardPreview();
                 drawingContainer.setDrawing(controller.query().snapshot());
                 if (mainMenu != null) {
+                        mainMenu.updateSelection(controller.hasSelection());
                         mainMenu.updateHistory(controller.getUndoDescription() != null, controller.getUndoDescription(),
                                         controller.getRedoDescription() != null, controller.getRedoDescription());
                 }
-                scrollpane.setPreferredSize(new Dimension(
+                Dimension required = new Dimension(
                                 drawingContainer.getPreferredSize().width + 100,
-                                drawingContainer.getPreferredSize().height + 100));
-                pack();
+                                drawingContainer.getPreferredSize().height + 100);
+                if (!required.equals(scrollpane.getPreferredSize())) {
+                    scrollpane.setPreferredSize(required);
+                    pack();
+                }
                 repaint();
         }
 }

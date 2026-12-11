@@ -33,7 +33,7 @@ public final class Text extends Shape {
                 Font.LAYOUT_LEFT_TO_RIGHT).getOutline(x1(), y1());
     }
 
-    @Override Shape copy(int x1, int y1, int x2, int y2, Color color) {
-        return new Text(id(), x1, y1, text, font, color);
+    @Override Shape translatedCopy(int dx, int dy, Color color) {
+        return new Text(id(), Math.addExact(x1(), dx), Math.addExact(y1(), dy), text, font, color);
     }
 }

@@ -71,6 +71,8 @@ public final class DrawingController {
         document.add(shape);
     }
 
+    public boolean hasSelection() { return !selection.isEmpty(); }
+
     public void deleteSelectedShapes() {
         document.delete(selection);
     }

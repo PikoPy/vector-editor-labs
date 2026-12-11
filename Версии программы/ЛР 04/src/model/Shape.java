@@ -5,7 +5,7 @@ import java.awt.geom.Rectangle2D;
 import java.util.concurrent.atomic.AtomicLong;
 
 /** Base value for a committed figure or an independent preview. */
-public abstract sealed class Shape permits Circle, Line, Rectangle, Text {
+public abstract class Shape {
     private static final AtomicLong NEXT_ID = new AtomicLong();
     private final long id;
     private final int x1;
@@ -42,7 +42,8 @@ public abstract sealed class Shape permits Circle, Line, Rectangle, Text {
     public abstract java.awt.Shape outline();
     public abstract boolean filled();
     abstract String typeName();
-    abstract Shape copy(int x1, int y1, int x2, int y2, Color color);
+    abstract Shape translatedCopy(int dx, int dy, Color color);
+
 
     boolean includes(int x, int y) {
         Rectangle2D b = outline().getBounds2D();
@@ -52,11 +53,10 @@ public abstract sealed class Shape permits Circle, Line, Rectangle, Text {
 
     public final Shape moved(int dx, int dy) {
         return dx == 0 && dy == 0 ? this :
-            copy(Math.addExact(x1, dx), Math.addExact(y1, dy),
-                    Math.addExact(x2, dx), Math.addExact(y2, dy), getColor());
+            translatedCopy(dx, dy, getColor());
     }
 
     final Shape recolored(Color color) {
-        return argb == color.getRGB() ? this : copy(x1, y1, x2, y2, color);
+        return argb == color.getRGB() ? this : translatedCopy(0, 0, color);
     }
 }

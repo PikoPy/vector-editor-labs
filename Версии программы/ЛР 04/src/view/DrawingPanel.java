@@ -16,7 +16,8 @@ import view.render.ShapeRenderer;
 
 final class DrawingPanel extends JPanel {
     private static final long serialVersionUID = 1L;
-    private final ShapeRenderer renderer = new ShapeRenderer();
+    private final view.render.RenderSurface renderer;
+    DrawingPanel(view.render.RenderSurface renderer) { this.renderer = renderer; initialize(); }
     private Drawing drawing;
     private Set<Long> selection = Set.of();
     private Set<Long> moving = Set.of();
@@ -24,7 +25,8 @@ final class DrawingPanel extends JPanel {
     private int dx;
     private int dy;
 
-    DrawingPanel() {
+    DrawingPanel() { this(new ShapeRenderer()); }
+    private void initialize() {
         setBackground(Color.WHITE);
         setBorder(BorderFactory.createLineBorder(Color.BLACK));
     }

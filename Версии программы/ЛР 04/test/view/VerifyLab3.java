@@ -115,7 +115,9 @@ public class VerifyLab3 {
         c.newDrawing(new Dimension(200,150));
         check(c.getDrawing().nShapes()==0 && c.getUndoDescription()==null && c.getRedoDescription()==null,
             "new document starts with separate history");
-        check(Shape.class.isSealed() && List.of(Drawing.class,Shape.class,Rectangle.class,Circle.class,Line.class,Text.class)
+        check(!Shape.class.isSealed() && Shape.class.getConstructors().length == 0,
+            "figure types can be added inside the model package");
+        check(List.of(Drawing.class,Shape.class,Rectangle.class,Circle.class,Line.class,Text.class)
             .stream().flatMap(k -> java.util.Arrays.stream(k.getDeclaredFields()))
             .allMatch(f -> Modifier.isPrivate(f.getModifiers()) && Modifier.isFinal(f.getModifiers())),
             "figure and snapshot fields are private final");
